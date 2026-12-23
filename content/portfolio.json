@@ -1,0 +1,292 @@
+{
+  "profile": {
+    "name": "Onkar Kulkarni",
+    "headline": "Backend Engineer | Java & Spring Boot | AI Engineering",
+    "statement": "Building scalable backend systems and intelligent AI-powered applications.",
+    "summary": "I work across Java, Spring Boot, microservices, distributed systems, Python, RAG and agentic AI — turning complex engineering problems into reliable software.",
+    "location": "Pune, Maharashtra, India",
+    "availability": "Immediate joiner",
+    "openTo": "Open to backend engineering, software engineering and AI-integrated backend roles.",
+    "experienceSummary": "2+ years of professional experience",
+    "email": "kulkarnionkar1911@gmail.com",
+    "github": "https://github.com/kulkarni1973onkar",
+    "linkedin": "https://www.linkedin.com/in/onkar1973/",
+    "resumeUrl": "https://drive.google.com/uc?export=download&id=1rywk2LfE19dhqhXleg-5645WkqGs7T0I",
+    "photo": "/Image.png"
+  },
+  "about": {
+    "paragraphs": [
+      "I'm a software engineer focused on building reliable backend applications and AI-powered systems.",
+      "My experience spans Java and Spring Boot microservices, REST API development, database optimization, distributed messaging and cloud-based applications.",
+      "Alongside backend engineering, I work with Python, LangChain, RAG pipelines, hybrid search and LLM integrations to develop applications that process and retrieve information from large volumes of unstructured data.",
+      "I enjoy solving engineering problems involving performance, scalability, reliability and practical AI adoption."
+    ],
+    "interests": ["API design and service boundaries", "Event-driven systems and failure handling", "Database performance", "Grounded, testable LLM features"],
+    "backendStrengths": ["Java and Spring Boot services", "REST APIs, authentication and role-based access", "PostgreSQL schema design and query tuning", "Messaging with Kafka and RabbitMQ"],
+    "aiStrengths": ["Retrieval-augmented generation with LangChain", "OCR and document processing pipelines", "Local LLM inference with Ollama", "Evaluating LLM output"]
+  },
+  "experience": [
+    {
+      "id": "stealth",
+      "company": "Stealth Startup (AI-enabled B2B marketplace)",
+      "role": "Backend Developer",
+      "type": "professional",
+      "start": "Jul 2026",
+      "end": "Present",
+      "location": "Pune, India",
+      "overview": "Backend services for a multi-tenant B2B building-materials marketplace.",
+      "technologies": ["Java", "Spring Boot", "PostgreSQL", "RabbitMQ", "Python", "FastAPI", "JWT", "RBAC", "AWS S3", "CloudFront"],
+      "achievements": [
+        "Build multi-tenant APIs with tenant data isolation across buyer, supplier and admin roles.",
+        "Apply role-based access control with JWT across user, vendor and admin flows.",
+        "Improve query performance through query refactoring and composite indexing."
+      ]
+    },
+    {
+      "id": "bright-mind",
+      "company": "Bright Mind (education ERP)",
+      "role": "Software Engineer",
+      "type": "professional",
+      "start": "Jun 2025",
+      "end": "Jun 2026",
+      "location": "New York, USA",
+      "overview": "Backend and platform work on an education ERP product.",
+      "technologies": ["Java", "Spring Boot", "Python", "PostgreSQL", "REST APIs", "Docker", "CI/CD"],
+      "achievements": [
+        "Built REST APIs and services in Java, Spring Boot and Python backed by PostgreSQL.",
+        "Built idempotent billing and payment flows to protect financial data integrity.",
+        "Added automated tests and CI/CD pipelines around releases."
+      ]
+    },
+    {
+      "id": "parth",
+      "company": "Parth Infotech",
+      "role": "Software Development Engineer",
+      "type": "professional",
+      "start": "Jan 2023",
+      "end": "Dec 2023",
+      "location": "Nashik, India",
+      "overview": "Java backend development: REST APIs, batch processing and messaging.",
+      "technologies": ["Java", "Spring Boot", "Hibernate/JPA", "Apache Kafka", "Oracle PL/SQL", "JUnit", "Mockito"],
+      "achievements": [
+        "Built REST APIs with Spring Boot and a Kafka-based multi-channel notification service.",
+        "Removed Hibernate/JPA N+1 query bottlenecks and tuned SQL with targeted indexing.",
+        "Parallelised Java batch pipelines and added JUnit and Mockito coverage."
+      ]
+    },
+    {
+      "id": "suny",
+      "company": "SUNY College of Science",
+      "role": "Research Software Engineer (part-time)",
+      "type": "research",
+      "start": "Mar 2024",
+      "end": "May 2025",
+      "location": "New Paltz, NY, USA",
+      "overview": "University research work on a clinical document assistant, alongside the M.S. program.",
+      "technologies": ["Python", "LangChain", "Ollama", "Llama 3.2", "spaCy", "Tesseract OCR", "Azure AKS"],
+      "achievements": [
+        "Built local-first RAG and clinical NLP pipelines over 250,000+ medical records and scanned documents.",
+        "Kept inference on local models so clinical text did not need an external LLM API.",
+        "Reduced end-to-end pipeline latency by about 40%."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "clinical-document-assistant",
+      "name": "AI-Powered Clinical Document Assistant",
+      "category": "AI Engineering",
+      "context": "Academic research prototype",
+      "featured": true,
+      "short": "Local-first assistant that reads clinical notes and scanned documents and explains them with evidence-grounded LLM responses.",
+      "outcome": "Research work covered 250,000+ medical records and scanned documents.",
+      "stack": ["Python", "LangChain", "Ollama", "Llama 3.2", "spaCy", "Tesseract OCR", "Streamlit"],
+      "repo": "https://github.com/kulkarni1973onkar/AI_Clinical_Symptom_Assistant",
+      "demo": null,
+      "problem": "Clinical notes and prescriptions are unstructured, often scanned, and hard to read. Sending them to a hosted LLM raises privacy concerns.",
+      "overview": "A local-first pipeline: load text, PDF or image documents (with OCR), split them into clinical sections, extract medications, conditions and symptoms, gather context from public medical sources, and generate a plain-language explanation with a locally hosted model. It is a prototype and not medical advice.",
+      "contribution": ["Built the OCR, section-extraction and entity-extraction pipeline.", "Moved a notebook prototype to modular Python using LangChain's expression language with streaming.", "Added a follow-up chat over the uploaded document and safety guardrails in the prompt."],
+      "diagramNote": "This diagram shows the public prototype. It grounds answers in looked-up public medical sources; it does not include a vector database. The research code over the 250,000+ record set is not public.",
+      "diagram": [
+        {"title": "Ingest", "nodes": ["Text / PDF / image upload", "Tesseract OCR for scans"]},
+        {"title": "Structure", "nodes": ["SecTag section extraction", "spaCy Matcher entities"]},
+        {"title": "Evidence", "nodes": ["MedlinePlus", "Wikipedia", "DuckDuckGo"]},
+        {"title": "Generate", "nodes": ["LangChain prompt", "Llama 3.2 on Ollama", "Streamed answer and follow-up chat"]}
+      ],
+      "implementation": ["Document loading handles plain text, PDFs and images, falling back to OCR for scans.", "SecTag maps note headers to standard sections such as Subjective, Medications and Plan.", "spaCy matching extracts medications, conditions and symptoms; symptoms can be classified as present or absent.", "Retrieved reference text and the document are combined into the prompt context before generation."],
+      "decisions": ["Local inference with Ollama so document text does not go to a hosted LLM.", "Rule-based section and entity extraction, which is predictable and inspectable.", "A configurable offline mode that turns web lookups off."],
+      "challenges": ["Keyword-based extraction misses terms that are not in the lists.", "Free-form notes without standard headers section poorly.", "LLM output can still be wrong, so answers need checking against the source."],
+      "results": ["A working prototype that explains uploaded clinical documents and supports follow-up questions.", "Research evaluation used annotated datasets to assess extraction and response faithfulness."]
+    },
+    {
+      "slug": "smart-tax-filing-portal",
+      "name": "Smart Tax Filing Portal",
+      "category": "Backend Systems",
+      "context": "Smart India Hackathon 2022",
+      "featured": true,
+      "short": "Property tax platform for municipalities with citizen, district-admin and super-admin portals and city-scoped access.",
+      "outcome": "First runner-up, Smart India Hackathon 2022, among 1,000+ teams.",
+      "stack": ["Java", "Spring Boot", "REST APIs", "React", "MySQL", "RBAC"],
+      "repo": "https://github.com/kulkarni1973onkar/Municipal-Finances-Tax-Management-System",
+      "repoLabel": "Public repository (PHP version)",
+      "demo": null,
+      "problem": "Property tax collection is fragmented across cities and districts, with manual steps that cause delays and errors (problem statement BV804, Ministry of Housing and Urban Affairs).",
+      "overview": "One platform where citizens view demands, pay and download receipts, district admins manage their own city's records and reports, and super admins oversee all municipalities.",
+      "contribution": ["Designed the three-tier role model with district admins scoped to their assigned city.", "Developed the citizen workflow: city selection, login, demand viewing, payment step and receipt.", "Built district-admin tooling for taxpayer records, collection and defaulter reports, and audit trails."],
+      "diagramNote": "Logical view of roles and data boundaries. The public repository holds a PHP implementation.",
+      "diagram": [
+        {"title": "Users", "nodes": ["Citizen portal", "District admin portal", "Super admin portal"]},
+        {"title": "Application", "nodes": ["Authentication and role checks", "Billing, payment step, receipts", "Reports and audit trail"]},
+        {"title": "Data", "nodes": ["City-scoped records", "MySQL"]}
+      ],
+      "implementation": ["Role checks decide which portal and which city's data a request can reach.", "Citizens move from demand to payment to a downloadable receipt.", "Admins generate collection and defaulter reports from city records."],
+      "decisions": ["Treat city-level data isolation as an architectural constraint, not a UI filter.", "Separate portals per role so each workflow stays small."],
+      "challenges": ["Keeping one platform usable for many municipalities while isolating their data.", "Producing audit-ready records for financial operations."],
+      "results": ["First runner-up at Smart India Hackathon 2022."]
+    },
+    {
+      "slug": "event-driven-notifications",
+      "name": "Event-Driven Notification System",
+      "category": "Distributed Systems",
+      "context": "Professional work at Parth Infotech (private code)",
+      "featured": true,
+      "short": "Kafka-based multi-channel notification service built with Java and Spring Boot.",
+      "outcome": "Decoupled notification delivery from request handling through Kafka.",
+      "stack": ["Java", "Spring Boot", "Apache Kafka", "REST APIs"],
+      "repo": null,
+      "demo": null,
+      "problem": "Sending notifications inside a request ties API latency and reliability to every downstream channel.",
+      "overview": "A notification service that accepts events through Kafka and handles delivery across multiple channels asynchronously.",
+      "contribution": ["Integrated the Kafka-based multi-channel notification service alongside Spring Boot REST APIs."],
+      "diagramNote": null,
+      "diagram": [],
+      "implementation": ["Producers publish notification events to Kafka.", "Consumers process events asynchronously and dispatch them to notification channels."],
+      "decisions": ["Asynchronous messaging so that slow channels do not block API requests."],
+      "challenges": ["Kafka's at-least-once delivery means consumers have to tolerate repeated events."],
+      "results": ["The code and detailed design belong to the employer, so no architecture diagram or delivery figures are published here."]
+    },
+    {
+      "slug": "backend-testing-release-validation",
+      "name": "Backend Testing and Release Validation",
+      "category": "Quality Engineering",
+      "context": "Professional practice (private code)",
+      "featured": true,
+      "short": "Unit, integration and API testing with CI quality gates for backend services, including billing and multi-tenant flows.",
+      "outcome": "Automated checks around billing, payment and tenant-isolation behaviour.",
+      "stack": ["JUnit", "Mockito", "WireMock", "Karate", "PyTest", "GitLab CI/CD", "SonarQube"],
+      "repo": null,
+      "demo": null,
+      "problem": "Billing, payment and tenant-isolation bugs are expensive, and manual release checks do not catch them consistently.",
+      "overview": "A layered approach: fast unit tests, integration tests with stubbed dependencies, API-level scenarios, and static analysis in the CI pipeline.",
+      "contribution": ["Wrote unit and integration tests for backend services.", "Added automated checks to CI/CD pipelines."],
+      "diagramNote": "Typical layering of these tools, not a specific employer's pipeline.",
+      "diagram": [
+        {"title": "Unit", "nodes": ["JUnit", "Mockito", "PyTest"]},
+        {"title": "Integration and API", "nodes": ["WireMock stubs", "Karate scenarios"]},
+        {"title": "Pipeline", "nodes": ["CI/CD run", "SonarQube analysis", "Release decision"]}
+      ],
+      "implementation": ["Mock collaborators in unit tests and stub external HTTP services in integration tests.", "Cover payment idempotency and cross-tenant access as explicit test cases."],
+      "decisions": ["Test money movement and tenant boundaries first, because failures there cost the most."],
+      "challenges": ["Keeping integration tests deterministic when they depend on external services."],
+      "results": ["Repeatable release checks. Employer-specific figures are not published."]
+    },
+    {
+      "slug": "medledger-ai",
+      "name": "MedLedger AI",
+      "category": "AI Product",
+      "context": "HackFax × PatriotHacks 2026",
+      "featured": false,
+      "short": "Healthcare records platform with AI PDF extraction, a patient timeline and a grounded summary chat, with a human reviewing every extraction.",
+      "outcome": "Human-in-the-loop AI extraction with a provider fallback from OpenAI to Gemini.",
+      "stack": ["Next.js", "TypeScript", "Supabase/PostgreSQL", "Vercel AI SDK", "OpenAI", "Gemini"],
+      "repo": "https://github.com/kulkarni1973onkar/Medledger-AI",
+      "demo": "https://medledger-ai-c2z1.vercel.app/",
+      "problem": "Medical records arrive as PDFs that are slow to review and re-key.",
+      "overview": "Providers upload PDFs; the system extracts structured clinical data into an editable form; patients and providers see a normalized timeline with an AI summary chat.",
+      "contribution": ["Built the PDF ingestion and structured extraction flow.", "Added a provider fallback from OpenAI to Gemini.", "Designed role-based access for patients, providers and admins."],
+      "diagramNote": "From the repository's documented architecture.",
+      "diagram": [
+        {"title": "Users", "nodes": ["Patient", "Provider", "Admin"]},
+        {"title": "Next.js server", "nodes": ["Server Actions", "JWT session auth", "PDF text extraction", "Timeline and summary chat"]},
+        {"title": "Services", "nodes": ["Supabase PostgreSQL", "OpenAI or Gemini", "Resend email"]}
+      ],
+      "implementation": ["Text is extracted from the PDF, then a model maps it into a constrained record schema.", "A person reviews and edits every extraction before it is saved.", "Summary chat answers from the loaded patient history."],
+      "decisions": ["Constrain extraction to a schema and keep human review to limit hallucinated data.", "Fall back to a second model provider under rate limits."],
+      "challenges": ["Normalizing differently shaped records into one timeline model."],
+      "results": ["A deployed demo with role-based patient, provider and admin flows."]
+    },
+    {
+      "slug": "form-builder-live-analytics",
+      "name": "Form Builder with Live Analytics",
+      "category": "Real-time Backend",
+      "context": "Personal project",
+      "featured": false,
+      "short": "Drag-and-drop form builder with a Go API, WebSocket analytics, Redis caching and local LLM insights.",
+      "outcome": "Live response analytics pushed to the dashboard over WebSockets.",
+      "stack": ["Go Fiber", "MongoDB", "Redis", "WebSockets", "Next.js", "Ollama", "Docker", "GitHub Actions"],
+      "repo": "https://github.com/kulkarni1973onkar/Custom_Form_Builder_with_Live_Analytics",
+      "demo": "https://custom-form-builder-with-live-analy-nine.vercel.app/",
+      "problem": "Form owners want to see responses as they arrive, not after a page refresh.",
+      "overview": "A form builder with conditional logic, public sharing links and a live analytics dashboard.",
+      "contribution": ["Built the Go Fiber REST API and WebSocket updates.", "Built the Next.js builder and analytics dashboard.", "Set up Docker and a GitHub Actions pipeline."],
+      "diagramNote": "From the repository's documented architecture.",
+      "diagram": [
+        {"title": "Client", "nodes": ["Next.js on Vercel"]},
+        {"title": "API", "nodes": ["Go Fiber on Render", "REST and WebSocket", "Goroutine workers"]},
+        {"title": "Data and services", "nodes": ["MongoDB", "Redis", "Ollama", "Resend"]}
+      ],
+      "implementation": ["REST endpoints manage forms and responses and are documented with Swagger.", "New responses update analytics pushed over WebSockets.", "Background jobs run in a goroutine worker pool."],
+      "decisions": ["Cache read models in Redis to keep dashboard reads cheap.", "Use local inference for insights instead of a hosted API."],
+      "challenges": ["Keeping live dashboard figures consistent with stored responses."],
+      "results": ["Deployed frontend demo with a containerized backend."]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Backend Engineering",
+      "items": [
+        {"name": "Java 17/21", "level": "professional"}, {"name": "Spring Boot", "level": "professional"}, {"name": "Microservices", "level": "professional"}, {"name": "REST APIs", "level": "professional"},
+        {"name": "Spring Security", "level": "professional"}, {"name": "Hibernate / JPA", "level": "professional"}, {"name": "OAuth2 / JWT", "level": "professional"}, {"name": "Role-Based Access Control", "level": "professional"}
+      ]
+    },
+    {
+      "group": "Databases and Messaging",
+      "items": [
+        {"name": "PostgreSQL", "level": "professional"}, {"name": "Apache Kafka", "level": "professional"}, {"name": "RabbitMQ", "level": "professional"}, {"name": "Database optimization", "level": "professional"},
+        {"name": "Typesense", "level": "professional"}, {"name": "Event-driven architecture", "level": "professional"}, {"name": "MongoDB", "level": "project"}, {"name": "Vector databases", "level": "project"}
+      ]
+    },
+    {
+      "group": "AI and Generative AI",
+      "items": [
+        {"name": "Python", "level": "professional"}, {"name": "LLM integration", "level": "professional"}, {"name": "LangChain", "level": "project"}, {"name": "RAG", "level": "project"},
+        {"name": "Agentic AI workflows", "level": "project"}, {"name": "Embeddings", "level": "project"}, {"name": "BM25 and hybrid retrieval", "level": "project"}, {"name": "Vector search", "level": "project"},
+        {"name": "Cross-encoder reranking", "level": "project"}, {"name": "Ollama / Llama 3.2", "level": "project"}, {"name": "spaCy", "level": "project"}, {"name": "Tesseract OCR", "level": "project"}, {"name": "LLM evaluation", "level": "project"}
+      ]
+    },
+    {
+      "group": "Cloud and DevOps",
+      "items": [
+        {"name": "AWS S3", "level": "professional"}, {"name": "CloudFront", "level": "professional"}, {"name": "Docker", "level": "professional"}, {"name": "CI/CD", "level": "professional"},
+        {"name": "GitHub Actions", "level": "professional"}, {"name": "Kubernetes", "level": "project"}, {"name": "Azure", "level": "project"}, {"name": "GitLab CI/CD", "level": "toolkit"}, {"name": "SonarQube", "level": "toolkit"}
+      ]
+    },
+    {
+      "group": "Testing and Quality Engineering",
+      "items": [
+        {"name": "JUnit", "level": "professional"}, {"name": "Mockito", "level": "professional"}, {"name": "PyTest", "level": "professional"}, {"name": "WireMock", "level": "toolkit"}, {"name": "Karate", "level": "toolkit"}
+      ]
+    }
+  ],
+  "education": [
+    {"degree": "M.S. Computer Science", "school": "State University of New York at New Paltz", "period": "January 2024 – May 2025", "coursework": ["Artificial Intelligence", "Cloud Computing", "Database Systems", "Full-Stack Web Development"]},
+    {"degree": "B.E. Computer Engineering", "school": "University of Pune (SPPU)", "period": "June 2020 – July 2023", "coursework": ["Data Structures", "Algorithms", "Software Systems", "Networks"]}
+  ],
+  "achievements": [
+    {"title": "First runner-up, Smart India Hackathon 2022", "detail": "Smart Tax Portal for the Ministry of Housing and Urban Affairs, among 1,000+ teams."},
+    {"title": "MedLedger AI at HackFax × PatriotHacks 2026", "detail": "AI healthcare records platform built at George Mason University."},
+    {"title": "Second place, MVP-KSHITIJ 2022 mini project contest", "detail": "Department of Computer Engineering, KBT College of Engineering."},
+    {"title": "Secure AI/ML-Driven Software Development (LFEL1012)", "detail": "The Linux Foundation, 2026."},
+    {"title": "Databricks Fundamentals, Generative AI Fundamentals, AI Agent Fundamentals", "detail": "Databricks, 2025–2026."}
+  ]
+}

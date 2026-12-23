@@ -1,0 +1,47 @@
+# Render blueprint for the two backend services. The website stays on Vercel and
+# the database is an external managed PostgreSQL with pgvector (for example Neon).
+# Values marked sync: false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: portfolio-ai
+    runtime: docker
+    dockerfilePath: ./services/ai/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: portfolio-internal
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+
+  - type: web
+    name: portfolio-api
+    runtime: docker
+    dockerfilePath: ./services/api/Dockerfile
+    dockerContext: ./services/api
+    healthCheckPath: /actuator/health
+    envVars:
+      - fromGroup: portfolio-internal
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: JDBC_DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: PROXY_SHARED_SECRET
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+
+envVarGroups:
+  - name: portfolio-internal
+    envVars:
+      - key: AI_SERVICE_TOKEN
+        generateValue: true

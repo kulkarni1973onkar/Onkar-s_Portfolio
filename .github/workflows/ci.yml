@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, redesign]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Website checks and build
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: AI service tests
+        run: |
+          python -m venv services/ai/.venv
+          services/ai/.venv/bin/pip install -r services/ai/requirements-dev.txt
+          cd services/ai && .venv/bin/python -m pytest -q
+
+      - name: API tests
+        run: mvn -B -ntp -f services/api/pom.xml verify
+
+      - name: Browser tests against the whole stack
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f services/ai/Dockerfile .
+      - run: docker build services/api

@@ -10,12 +10,28 @@ Thumbs.db
 
 # Secrets (never commit API keys)
 .env
-.env.local
+.env.*
+!.env.example
 *.key
 
-# Dependencies (if you ever add a package.json)
+# Dependencies and build output
 node_modules/
-
-# Build output
+.next/
+out/
 dist/
 build/
+target/
+next-env.d.ts
+*.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Local tooling and test output
+.tools/
+.data/
+test-results/
+playwright-report/
+.vercel

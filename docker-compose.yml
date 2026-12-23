@@ -1,0 +1,49 @@
+# Backend stack for local use: docker compose up --build
+# Then run the website with BACKEND_URL=http://localhost:8080
+# Reads secrets from .env (see .env.example).
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      retries: 20
+
+  ai:
+    build:
+      context: .
+      dockerfile: services/ai/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://portfolio:${DATABASE_PASSWORD}@db:5432/portfolio
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN in .env}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: ./services/api
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      JDBC_DATABASE_URL: jdbc:postgresql://db:5432/portfolio
+      DATABASE_USER: portfolio
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      AI_SERVICE_URL: http://ai:8000
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN}
+      PROXY_SHARED_SECRET: ${PROXY_SHARED_SECRET:?set PROXY_SHARED_SECRET in .env}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    depends_on:
+      - db
+      - ai
+
+volumes:
+  db:

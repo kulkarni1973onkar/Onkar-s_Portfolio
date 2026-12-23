@@ -1,0 +1,7 @@
+# Used by services/ai/Dockerfile, which builds from the repository root.
+*
+!content
+!services/ai/requirements.txt
+!services/ai/app
+!services/ai/migrations
+**/__pycache__
