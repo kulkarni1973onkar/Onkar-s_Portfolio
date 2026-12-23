@@ -41,7 +41,10 @@ def estimate_tokens(text: str) -> int:
 
 def create_llm(settings: Settings) -> ChatOpenAI:
     """Any OpenAI-compatible endpoint: OpenAI, Gemini, Groq, OpenRouter or a local Ollama."""
+    # GPT-6 models accept a custom temperature only with reasoning switched off.
+    effort = settings.llm_reasoning_effort or ("none" if settings.llm_model.startswith("gpt-6") else None)
     return ChatOpenAI(
+        reasoning_effort=effort,
         model=settings.llm_model,
         api_key=settings.llm_api_key or "not-needed",
         base_url=settings.llm_base_url or None,
