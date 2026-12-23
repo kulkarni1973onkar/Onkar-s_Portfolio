@@ -188,7 +188,7 @@ def _other_chunks(data: dict) -> list[Chunk]:
             "Education and degrees",
             "/#education",
             [
-                f"{e['degree']}, {e['school']}, {e['period']}. Coursework: {', '.join(e['coursework'])}."
+                f"{e['degree']}, {e['school']}, {e['period']}, {e['grade']}. Coursework: {', '.join(e['coursework'])}."
                 for e in data["education"]
             ],
             document_type="education",

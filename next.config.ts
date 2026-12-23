@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        source: "/Resume.pdf",
+        headers: [{ key: "Content-Disposition", value: 'attachment; filename="Onkar_Kulkarni_Resume.pdf"' }],
+      },
     ];
   },
   async redirects() {

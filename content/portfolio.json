@@ -7,11 +7,11 @@
     "location": "Pune, Maharashtra, India",
     "availability": "Immediate joiner",
     "openTo": "Open to backend engineering, software engineering and AI-integrated backend roles.",
-    "experienceSummary": "2+ years of professional experience",
-    "email": "kulkarnionkar1911@gmail.com",
+    "experienceSummary": "2 years of professional experience",
+    "email": "kulkarnionkar2001@gmail.com",
     "github": "https://github.com/kulkarni1973onkar",
-    "linkedin": "https://www.linkedin.com/in/onkar1973/",
-    "resumeUrl": "https://drive.google.com/uc?export=download&id=1rywk2LfE19dhqhXleg-5645WkqGs7T0I",
+    "linkedin": "https://www.linkedin.com/in/onkarkulkarni19/",
+    "resumeUrl": "/Resume.pdf",
     "photo": "/Image.png"
   },
   "about": {
@@ -35,8 +35,11 @@
       "end": "Present",
       "location": "Pune, India",
       "overview": "Backend services for a multi-tenant B2B building-materials marketplace.",
-      "technologies": ["Java", "Spring Boot", "PostgreSQL", "RabbitMQ", "Python", "FastAPI", "JWT", "RBAC", "AWS S3", "CloudFront"],
+      "technologies": ["Java 21", "Spring Boot", "PostgreSQL", "RabbitMQ", "Python", "FastAPI", "JWT", "RBAC", "AWS S3", "CloudFront", "GitHub Actions"],
       "achievements": [
+        "Design integrated application systems in Java 21 and RabbitMQ to meet business specifications.",
+        "Document system specifications and API interfaces with Python and FastAPI to support future maintenance.",
+        "Enforce code review and CI/CD standards in GitHub Actions to improve release quality.",
         "Build multi-tenant APIs with tenant data isolation across buyer, supplier and admin roles.",
         "Apply role-based access control with JWT across user, vendor and admin flows.",
         "Improve query performance through query refactoring and composite indexing."
@@ -44,18 +47,20 @@
     },
     {
       "id": "bright-mind",
-      "company": "Bright Mind (education ERP)",
-      "role": "Software Engineer",
+      "company": "Bright Mind (AI-driven education ERP)",
+      "role": "Full Stack Engineer",
       "type": "professional",
       "start": "Jun 2025",
       "end": "Jun 2026",
       "location": "New York, USA",
-      "overview": "Backend and platform work on an education ERP product.",
-      "technologies": ["Java", "Spring Boot", "Python", "PostgreSQL", "REST APIs", "Docker", "CI/CD"],
+      "overview": "Full-stack, backend and platform work on an AI-driven education ERP product.",
+      "technologies": ["Python", "FastAPI", "Java", "Spring Boot", "PostgreSQL", "REST APIs", "PyTest", "Docker", "Git", "CI/CD"],
       "achievements": [
+        "Translated user requirements into Python and FastAPI workflows, cutting manual effort by 40%.",
+        "Resolved production issues and wrote PyTest suites, raising automated test coverage from 55% to 85%.",
+        "Partnered with cross-functional teams using Docker and Git, delivering biweekly Agile releases.",
         "Built REST APIs and services in Java, Spring Boot and Python backed by PostgreSQL.",
-        "Built idempotent billing and payment flows to protect financial data integrity.",
-        "Added automated tests and CI/CD pipelines around releases."
+        "Built idempotent billing and payment flows to protect financial data integrity."
       ]
     },
     {
@@ -69,9 +74,12 @@
       "overview": "Java backend development: REST APIs, batch processing and messaging.",
       "technologies": ["Java", "Spring Boot", "Hibernate/JPA", "Apache Kafka", "Oracle PL/SQL", "JUnit", "Mockito"],
       "achievements": [
+        "Diagnosed bottlenecks and refactored Java, Spring Boot and Kafka APIs, cutting latency by 35%.",
         "Built REST APIs with Spring Boot and a Kafka-based multi-channel notification service.",
         "Removed Hibernate/JPA N+1 query bottlenecks and tuned SQL with targeted indexing.",
-        "Parallelised Java batch pipelines and added JUnit and Mockito coverage."
+        "Parallelised Java batch pipelines.",
+        "Implemented JUnit and Mockito regression tests to speed up release cycles.",
+        "Delivered 15+ features and system documentation with stakeholders, improving production stability."
       ]
     },
     {
@@ -85,9 +93,11 @@
       "overview": "University research work on a clinical document assistant, alongside the M.S. program.",
       "technologies": ["Python", "LangChain", "Ollama", "Llama 3.2", "spaCy", "Tesseract OCR", "Azure AKS"],
       "achievements": [
-        "Built local-first RAG and clinical NLP pipelines over 250,000+ medical records and scanned documents.",
+        "Deployed confidential document workflows in Python on Azure AKS, securely serving 1,000+ researchers.",
+        "Built automated ingestion and SQL indexing pipelines, processing 250,000+ records with zero leaks.",
+        "Built local-first RAG and clinical NLP pipelines over medical records and scanned documents.",
         "Kept inference on local models so clinical text did not need an external LLM API.",
-        "Reduced end-to-end pipeline latency by about 40%."
+        "Authored reference documentation and mentored junior peers."
       ]
     }
   ],
@@ -163,7 +173,7 @@
       "implementation": ["Producers publish notification events to Kafka.", "Consumers process events asynchronously and dispatch them to notification channels."],
       "decisions": ["Asynchronous messaging so that slow channels do not block API requests."],
       "challenges": ["Kafka's at-least-once delivery means consumers have to tolerate repeated events."],
-      "results": ["The code and detailed design belong to the employer, so no architecture diagram or delivery figures are published here."]
+      "results": ["Refactoring the Java, Spring Boot and Kafka APIs at Parth Infotech cut latency by 35%.", "The code and detailed design belong to the employer, so no architecture diagram is published here."]
     },
     {
       "slug": "backend-testing-release-validation",
@@ -188,7 +198,7 @@
       "implementation": ["Mock collaborators in unit tests and stub external HTTP services in integration tests.", "Cover payment idempotency and cross-tenant access as explicit test cases."],
       "decisions": ["Test money movement and tenant boundaries first, because failures there cost the most."],
       "challenges": ["Keeping integration tests deterministic when they depend on external services."],
-      "results": ["Repeatable release checks. Employer-specific figures are not published."]
+      "results": ["Repeatable release checks.", "At Bright Mind, PyTest suites raised automated test coverage from 55% to 85%."]
     },
     {
       "slug": "medledger-ai",
@@ -213,7 +223,7 @@
       "implementation": ["Text is extracted from the PDF, then a model maps it into a constrained record schema.", "A person reviews and edits every extraction before it is saved.", "Summary chat answers from the loaded patient history."],
       "decisions": ["Constrain extraction to a schema and keep human review to limit hallucinated data.", "Fall back to a second model provider under rate limits."],
       "challenges": ["Normalizing differently shaped records into one timeline model."],
-      "results": ["A deployed demo with role-based patient, provider and admin flows."]
+      "results": ["A deployed demo with role-based patient, provider and admin flows.", "Placed in the top 5% of 500+ at HackFax × PatriotHacks 2026."]
     },
     {
       "slug": "form-builder-live-analytics",
@@ -243,9 +253,16 @@
   ],
   "skills": [
     {
+      "group": "Languages and Frameworks",
+      "items": [
+        {"name": "SQL", "level": "professional"}, {"name": "FastAPI", "level": "professional"}, {"name": "Go", "level": "project"}, {"name": "TypeScript", "level": "project"},
+        {"name": "JavaScript", "level": "project"}, {"name": "React", "level": "project"}, {"name": "Next.js", "level": "project"}, {"name": "Django REST", "level": "toolkit"}
+      ]
+    },
+    {
       "group": "Backend Engineering",
       "items": [
-        {"name": "Java 17/21", "level": "professional"}, {"name": "Spring Boot", "level": "professional"}, {"name": "Microservices", "level": "professional"}, {"name": "REST APIs", "level": "professional"},
+        {"name": "Java 8/17/21", "level": "professional"}, {"name": "Spring Boot", "level": "professional"}, {"name": "Microservices", "level": "professional"}, {"name": "REST APIs", "level": "professional"},
         {"name": "Spring Security", "level": "professional"}, {"name": "Hibernate / JPA", "level": "professional"}, {"name": "OAuth2 / JWT", "level": "professional"}, {"name": "Role-Based Access Control", "level": "professional"}
       ]
     },
@@ -253,7 +270,7 @@
       "group": "Databases and Messaging",
       "items": [
         {"name": "PostgreSQL", "level": "professional"}, {"name": "Apache Kafka", "level": "professional"}, {"name": "RabbitMQ", "level": "professional"}, {"name": "Database optimization", "level": "professional"},
-        {"name": "Typesense", "level": "professional"}, {"name": "Event-driven architecture", "level": "professional"}, {"name": "MongoDB", "level": "project"}, {"name": "Vector databases", "level": "project"}
+        {"name": "Typesense", "level": "professional"}, {"name": "Event-driven architecture", "level": "professional"}, {"name": "Oracle PL/SQL", "level": "professional"}, {"name": "MongoDB", "level": "project"}, {"name": "MySQL", "level": "project"}, {"name": "Vector databases", "level": "project"}
       ]
     },
     {
@@ -268,7 +285,7 @@
       "group": "Cloud and DevOps",
       "items": [
         {"name": "AWS S3", "level": "professional"}, {"name": "CloudFront", "level": "professional"}, {"name": "Docker", "level": "professional"}, {"name": "CI/CD", "level": "professional"},
-        {"name": "GitHub Actions", "level": "professional"}, {"name": "Kubernetes", "level": "project"}, {"name": "Azure", "level": "project"}, {"name": "GitLab CI/CD", "level": "toolkit"}, {"name": "SonarQube", "level": "toolkit"}
+        {"name": "GitHub Actions", "level": "professional"}, {"name": "Git", "level": "professional"}, {"name": "Kubernetes", "level": "project"}, {"name": "Azure (AKS)", "level": "project"}, {"name": "AWS EC2", "level": "toolkit"}, {"name": "GitLab CI/CD", "level": "toolkit"}, {"name": "SonarQube", "level": "toolkit"}
       ]
     },
     {
@@ -279,12 +296,13 @@
     }
   ],
   "education": [
-    {"degree": "M.S. Computer Science", "school": "State University of New York at New Paltz", "period": "January 2024 – May 2025", "coursework": ["Artificial Intelligence", "Cloud Computing", "Database Systems", "Full-Stack Web Development"]},
-    {"degree": "B.E. Computer Engineering", "school": "University of Pune (SPPU)", "period": "June 2020 – July 2023", "coursework": ["Data Structures", "Algorithms", "Software Systems", "Networks"]}
+    {"degree": "M.S. Computer Science", "school": "State University of New York at New Paltz", "period": "January 2024 – May 2025", "grade": "GPA 3.3 / 4", "coursework": ["Application Development", "Artificial Intelligence", "DevSecOps", "Cloud Computing"]},
+    {"degree": "B.E. Computer Science and Engineering", "school": "Savitribai Phule Pune University (SPPU)", "period": "January 2021 – July 2023", "grade": "CGPA 9.2 / 10", "coursework": ["Data Structures", "DBMS", "Operating Systems", "Object-Oriented Programming"]}
   ],
   "achievements": [
     {"title": "Winner, Smart India Hackathon 2022", "detail": "Smart Tax Portal for the Ministry of Housing and Urban Affairs, among 1,000+ teams."},
-    {"title": "MedLedger AI at HackFax × PatriotHacks 2026", "detail": "AI healthcare records platform built at George Mason University."},
+    {"title": "Top 5% of 500+, HackFax × PatriotHacks 2026", "detail": "MedLedger AI, an AI healthcare records platform built at George Mason University."},
+    {"title": "AWS Certified Cloud Practitioner", "detail": "Amazon Web Services, 2025."},
     {"title": "Second place, MVP-KSHITIJ 2022 mini project contest", "detail": "Department of Computer Engineering, KBT College of Engineering."},
     {"title": "Secure AI/ML-Driven Software Development (LFEL1012)", "detail": "The Linux Foundation, 2026."},
     {"title": "Databricks Fundamentals, Generative AI Fundamentals, AI Agent Fundamentals", "detail": "Databricks, 2025–2026."}

@@ -79,8 +79,8 @@ export default function Home() {
             <Image
               src={profile.photo}
               alt="Portrait of Onkar Kulkarni in a dark checked blazer and white shirt"
-              width={723}
-              height={819}
+              width={417}
+              height={519}
               priority
               sizes="(max-width: 900px) 60vw, 420px"
             />
@@ -207,7 +207,7 @@ export default function Home() {
           <div className="grid two">
             {education.map((e) => (
               <article key={e.degree} className="card">
-                <p className="meta">{e.period}</p>
+                <p className="meta">{e.period} · {e.grade}</p>
                 <h3>{e.degree}</h3>
                 <p>{e.school}</p>
                 <ul className="badges" aria-label="Coursework">
@@ -239,7 +239,7 @@ export default function Home() {
                 <dt>Email</dt>
                 <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
                 <dt>LinkedIn</dt>
-                <dd><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/onkar1973</a></dd>
+                <dd><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">{profile.linkedin.replace(/^https:\/\/www\.|\/$/g, "")}</a></dd>
                 <dt>GitHub</dt>
                 <dd><a href={profile.github} target="_blank" rel="noopener noreferrer">github.com/kulkarni1973onkar</a></dd>
                 <dt>Portfolio</dt>
