@@ -1,16 +1,16 @@
 ---
 title: Guarding a Public LLM Endpoint with Spring Boot
-description: Rate limits, request limits, a daily token budget and private analytics in front of this site's assistant.
+description: Rate limits, request limits, a daily token budget and private analytics for a public chat assistant.
 category: Backend Engineering
 date: 2026-12-23
 published: true
 ---
 
-A chat box on a public website is an open invitation to spend someone else's model credits. This note covers the guard rails in front of the assistant on this site. The code is in `services/api`.
+A chat box on a public website is an open invitation to spend someone else's model credits. This note covers the guard rails in the Spring Boot API I built for this portfolio's assistant. The live site currently runs a simpler route inside Next.js, so this service is not deployed here. The code is in `services/api`.
 
 ## Keep the key on the server
 
-The browser talks only to the site's own `/api/chat` route. That forwards to a Spring Boot service, which calls the Python AI service. Only the AI service holds the model key.
+In this design the browser talks only to the site's own `/api/chat` route. That forwards to a Spring Boot service, which calls the Python AI service. Only the AI service holds the model key.
 
 ```flow
 Browser: Chat panel

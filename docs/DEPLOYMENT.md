@@ -1,5 +1,14 @@
 # Deployment
 
+## Simple setup (what the live site uses)
+
+No database or backend. In the Vercel project's environment variables, add
+`OPENAI_API_KEY`, then redeploy. `OPENAI_MODEL` (default `gpt-6-luna`) and
+`DAILY_CHAT_LIMIT` (default 300) are optional. Leave `BACKEND_URL` unset. Set a
+monthly budget with the provider: the in-app limits are per server instance.
+
+The rest of this page covers the optional full setup.
+
 ```
 Browser ──> Next.js (Vercel) ──> Spring Boot API ──> FastAPI AI service ──> LLM provider
                                         │                    │

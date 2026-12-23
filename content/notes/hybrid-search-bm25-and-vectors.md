@@ -1,12 +1,12 @@
 ---
-title: "Hybrid Search: BM25 and Vector Retrieval in This Site's Assistant"
-description: How the portfolio assistant combines keyword and semantic retrieval with reciprocal rank fusion.
+title: "Hybrid Search: BM25 and Vector Retrieval for a Portfolio Assistant"
+description: Combining keyword and semantic retrieval with reciprocal rank fusion.
 category: AI Engineering
 date: 2026-12-23
 published: true
 ---
 
-The assistant on this site answers questions from a small knowledge base built from the same content file that renders these pages. This note describes how it picks which facts to give the model. The code is in `services/ai/app/retrieval.py`.
+I built a retrieval service that answers questions from a small knowledge base made from the same content file that renders these pages. This note describes how it picks which facts to give the model. The live site sends the whole portfolio with each question instead, because it is small, so this service is not deployed here. The code is in `services/ai/app/retrieval.py`.
 
 ## Why one retriever is not enough
 

@@ -260,8 +260,8 @@ export function ChatPanel({ open, onClose, email }: { open: boolean; onClose: ()
       </form>
       <p className="privacy">
         Privacy: your chat history stays in this browser tab. Messages are sent to this site&apos;s server and an AI model
-        provider to generate replies. The server keeps usage metrics for 90 days, not your text. Don&apos;t share personal
-        information.
+        provider to generate replies. This site doesn&apos;t save your text; the provider may keep it briefly under its own
+        policy. Don&apos;t share personal information.
       </p>
     </div>
   );
