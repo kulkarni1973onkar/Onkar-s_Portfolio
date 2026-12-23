@@ -5,6 +5,7 @@ services:
   - type: web
     name: portfolio-ai
     runtime: docker
+    plan: free
     dockerfilePath: ./services/ai/Dockerfile
     dockerContext: .
     healthCheckPath: /health
@@ -22,6 +23,7 @@ services:
   - type: web
     name: portfolio-api
     runtime: docker
+    plan: free
     dockerfilePath: ./services/api/Dockerfile
     dockerContext: ./services/api
     healthCheckPath: /actuator/health
