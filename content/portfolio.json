@@ -125,7 +125,7 @@
       "context": "Smart India Hackathon 2022",
       "featured": true,
       "short": "Property tax platform for municipalities with citizen, district-admin and super-admin portals and city-scoped access.",
-      "outcome": "First runner-up, Smart India Hackathon 2022, among 1,000+ teams.",
+      "outcome": "Winner, Smart India Hackathon 2022, among 1,000+ teams.",
       "stack": ["Java", "Spring Boot", "REST APIs", "React", "MySQL", "RBAC"],
       "repo": "https://github.com/kulkarni1973onkar/Municipal-Finances-Tax-Management-System",
       "repoLabel": "Public repository (PHP version)",
@@ -142,7 +142,7 @@
       "implementation": ["Role checks decide which portal and which city's data a request can reach.", "Citizens move from demand to payment to a downloadable receipt.", "Admins generate collection and defaulter reports from city records."],
       "decisions": ["Treat city-level data isolation as an architectural constraint, not a UI filter.", "Separate portals per role so each workflow stays small."],
       "challenges": ["Keeping one platform usable for many municipalities while isolating their data.", "Producing audit-ready records for financial operations."],
-      "results": ["First runner-up at Smart India Hackathon 2022."]
+      "results": ["Winner at Smart India Hackathon 2022."]
     },
     {
       "slug": "event-driven-notifications",
@@ -283,7 +283,7 @@
     {"degree": "B.E. Computer Engineering", "school": "University of Pune (SPPU)", "period": "June 2020 – July 2023", "coursework": ["Data Structures", "Algorithms", "Software Systems", "Networks"]}
   ],
   "achievements": [
-    {"title": "First runner-up, Smart India Hackathon 2022", "detail": "Smart Tax Portal for the Ministry of Housing and Urban Affairs, among 1,000+ teams."},
+    {"title": "Winner, Smart India Hackathon 2022", "detail": "Smart Tax Portal for the Ministry of Housing and Urban Affairs, among 1,000+ teams."},
     {"title": "MedLedger AI at HackFax × PatriotHacks 2026", "detail": "AI healthcare records platform built at George Mason University."},
     {"title": "Second place, MVP-KSHITIJ 2022 mini project contest", "detail": "Department of Computer Engineering, KBT College of Engineering."},
     {"title": "Secure AI/ML-Driven Software Development (LFEL1012)", "detail": "The Linux Foundation, 2026."},
