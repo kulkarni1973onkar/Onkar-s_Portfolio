@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AskButton } from "@/components/ChatLauncher";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { getProject, projects } from "@/lib/content";
 
@@ -59,6 +60,7 @@ export default async function CaseStudy({ params }: Props) {
         {project.demo && (
           <a className="btn btn-primary" href={project.demo} target="_blank" rel="noopener noreferrer">Live demo</a>
         )}
+        <AskButton question={`Tell me about the ${project.name} project.`} about={project.name} />
       </div>
 
       <section>

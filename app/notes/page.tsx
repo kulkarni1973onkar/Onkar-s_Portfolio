@@ -20,7 +20,7 @@ export default function Notes() {
           {notes
             .filter((n) => n.category === category)
             .map((n) => (
-              <article key={n.slug} className="card">
+              <article key={n.slug} className="card note-card">
                 <p className="meta">
                   <time dateTime={n.date}>{n.date}</time> · {n.minutes} min read
                 </p>

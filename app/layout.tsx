@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { ChatLauncher } from "@/components/ChatLauncher";
+import { Effects } from "@/components/Effects";
 import { Header } from "@/components/Header";
-import { achievements, education, profile } from "@/lib/content";
+import { achievements, education, profile, projects } from "@/lib/content";
+import { getNotes } from "@/lib/notes";
 import { SITE_URL } from "@/lib/site";
+import { BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const sans = Geist({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono" });
 
 const title = "Onkar Kulkarni — Backend Engineer | Java, Spring Boot & AI";
 const description =
@@ -23,7 +27,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#0b1426" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f7f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
+  ],
+};
 
 const jsonLd = [
   {
@@ -43,15 +52,27 @@ const jsonLd = [
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const palette = {
+    projects: projects.map(({ slug, name }) => ({ slug, name })),
+    notes: getNotes().map(({ slug, title }) => ({ slug, title })),
+    email: profile.email,
+    github: profile.github,
+    linkedin: profile.linkedin,
+    resumeUrl: profile.resumeUrl,
+  };
   return (
-    <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
+    // The boot script sets the theme and motion attributes on <html> before React starts.
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header resumeUrl={profile.resumeUrl} github={profile.github} linkedin={profile.linkedin} />
+        <Header palette={palette} />
         <main id="main">{children}</main>
-        <footer className="site-footer">
+        <footer className="site-footer ink">
           <div className="container footer-row">
             <p>
               © {new Date().getFullYear()} {profile.name}
@@ -73,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <ChatLauncher email={profile.email} />
+        <Effects />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

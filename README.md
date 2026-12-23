@@ -51,6 +51,19 @@ mvn -f services/api/pom.xml verify            # API
 `content/portfolio.json` drives both the pages and the assistant. Add a note as
 `content/notes/<slug>.md` with `published: true` in its front matter.
 
+`highlights` holds the figures shown under the hero. Each one must repeat a figure from the
+experience entry it names; a unit test fails otherwise.
+
+## Interface
+
+- Light and dark themes share one set of colour tokens at the top of `app/globals.css`. The
+  theme follows the system setting until the visitor switches it, then is remembered.
+- `Ctrl`/`⌘` + `K` opens the command menu (`components/CommandPalette.tsx`): sections, case
+  studies, notes, actions, or a question for the assistant.
+- Motion lives in `components/Effects.tsx` and the stylesheet, with no animation library.
+  It is skipped when the visitor asks for reduced motion, and the page reads the same without
+  JavaScript.
+
 ## More
 
 - [Deployment](docs/DEPLOYMENT.md)

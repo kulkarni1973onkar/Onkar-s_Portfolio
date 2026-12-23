@@ -6,11 +6,32 @@ const PATHS = {
   menu: "M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z",
   close: "M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z",
   chat: "M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a1 2 0 0 1 1-2zm3 6v2h10V9z",
+  sparkle:
+    "M10 4Q10.7 12.3 19 13 10.7 13.7 10 22 9.3 13.7 1 13 9.3 12.3 10 4ZM19 1.5Q19.3 4.7 22.5 5 19.3 5.3 19 8.5 18.7 5.3 15.5 5 18.7 4.7 19 1.5Z",
+  search:
+    "M10 3a7 7 0 1 0 4.2 12.6l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z",
+  sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM6 4.6A1 1 0 0 0 4.600 6l1 1.100A1 1 0 0 0 7 5.600zm12.400 12.300A1 1 0 0 0 17 18.300l1 1.100a1 1 0 0 0 1.400-1.400zM19.400 6A1 1 0 0 0 18 4.600l-1 1A1 1 0 0 0 18.400 7zM7 18.400A1 1 0 0 0 5.600 17l-1 1A1 1 0 0 0 6 19.400z",
+  moon: "M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A5.4 5.4 0 0 1 13.400 3.100 9 9 0 0 0 12 3z",
+  arrow: "M12 4l-1.400 1.400 5.600 5.600H4v2h12.200l-5.600 5.600L12 20l8-8z",
+  external: "M9 5v2h6.600L4 18.600 5.400 20 17 8.400V15h2V5z",
+  copy: "M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z",
+  check: "M9 16.200 4.800 12l-1.400 1.400L9 19 21 7l-1.400-1.400z",
+  download: "M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z",
+  note: "M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z",
+  layers:
+    "M12 18.500l-7.400-5.700L3 14.100l9 7 9-7-1.600-1.300zM12 16l7.400-5.700L21 9l-9-7-9 7 1.600 1.300z",
+  server:
+    "M20 13H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1zM7 19a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM20 3H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM7 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4z",
+  compass:
+    "M12 10.900a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200zM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm2.200 12.200L6 18l3.800-8.200L18 6z",
+  hash: "M20 10V8h-4V4h-2v4h-4V4H8v4H4v2h4v4H4v2h4v4h2v-4h4v4h2v-4h4v-2h-4v-4zm-6 4h-4v-4h4z",
 };
 
-export function Icon({ name }: { name: keyof typeof PATHS }) {
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" focusable="false">
       <path d={PATHS[name]} />
     </svg>
   );

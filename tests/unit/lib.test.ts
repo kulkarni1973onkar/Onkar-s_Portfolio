@@ -67,6 +67,16 @@ describe("portfolio content", () => {
     }
   });
 
+  it("only shows headline figures that an experience entry states", () => {
+    expect(content.highlights.length).toBeGreaterThan(0);
+    for (const highlight of content.highlights) {
+      const role = content.experience.find((e) => e.id === highlight.experience);
+      expect(role, highlight.label).toBeDefined();
+      expect(role!.company).toContain(highlight.source);
+      expect(role!.achievements.join(" "), highlight.label).toContain(highlight.value);
+    }
+  });
+
   it("never rates skills with numbers", () => {
     const levels = content.skills.flatMap((g) => g.items.map((i) => i.level));
     expect(new Set(levels)).toEqual(new Set(["professional", "project", "toolkit"]));

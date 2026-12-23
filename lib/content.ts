@@ -27,6 +27,8 @@ export interface Project {
 
 export const profile = data.profile;
 export const about = data.about;
+/** Headline figures. Each one restates a bullet of the experience entry it names. */
+export const highlights = data.highlights;
 export const experience = data.experience;
 export const projects = data.projects as Project[];
 export const skills = data.skills as { group: string; items: { name: string; level: SkillLevel }[] }[];

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { SUGGESTIONS } from "@/lib/prompts";
 import { createSseParser } from "@/lib/sse";
+import { Icon } from "./Icon";
 
 export interface Source {
   title: string;
@@ -22,16 +24,6 @@ const MAX_INPUT = 800;
 const WELCOME =
   "Hi! I'm Onkar's AI portfolio assistant. I can help you explore his backend engineering experience, AI projects, technical skills and professional background.";
 
-const SUGGESTIONS = [
-  "Tell me about Onkar.",
-  "What is his Java and Spring Boot experience?",
-  "Explain his AI and RAG projects.",
-  "Show me his strongest backend projects.",
-  "What databases and messaging technologies has he used?",
-  "Is he available for immediate joining?",
-  "How can I contact him?",
-];
-
 function loadHistory(): ChatMessage[] {
   try {
     return JSON.parse(sessionStorage.getItem(STORE) || "[]");
@@ -46,7 +38,15 @@ function sessionId(): string {
   return id;
 }
 
-export function ChatPanel({ open, onClose, email }: { open: boolean; onClose: () => void; email: string }) {
+interface Props {
+  open: boolean;
+  onClose: () => void;
+  email: string;
+  /** A question asked from elsewhere on the page, such as a project card. */
+  ask?: { id: number; text: string };
+}
+
+export function ChatPanel({ open, onClose, email, ask }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>(loadHistory);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -57,6 +57,7 @@ export function ChatPanel({ open, onClose, email }: { open: boolean; onClose: ()
   const log = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const stick = useRef(true);
+  const asked = useRef(0);
 
   useEffect(() => {
     if (!open) return;
@@ -130,6 +131,13 @@ export function ChatPanel({ open, onClose, email }: { open: boolean; onClose: ()
     }
   }
 
+  // Send a question passed in from the page once, waiting for any answer in progress.
+  useEffect(() => {
+    if (!ask || busy || asked.current === ask.id) return;
+    asked.current = ask.id;
+    void send(ask.text);
+  }, [ask, busy]);
+
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     void send(input);
@@ -164,6 +172,9 @@ export function ChatPanel({ open, onClose, email }: { open: boolean; onClose: ()
       onKeyDown={(e) => e.key === "Escape" && onClose()}
     >
       <div className="chat-head">
+        <span className="chat-avatar" aria-hidden="true">
+          <Icon name="sparkle" size={16} />
+        </span>
         <div>
           <h2 id="chat-title">Onkar&apos;s AI Portfolio Assistant</h2>
           <p>An AI assistant, not Onkar. Check important details with him.</p>
@@ -207,7 +218,15 @@ export function ChatPanel({ open, onClose, email }: { open: boolean; onClose: ()
         {messages.map((m, i) => (
           <div key={i} className={`bubble ${m.role}${m.failed ? " failed" : ""}`}>
             <span className="sr-only">{m.role === "user" ? "You: " : "Assistant: "}</span>
-            {m.content || <span className="typing">Thinking…</span>}
+            {m.content || (
+              <span className="typing">
+                <i aria-hidden="true" />
+                <i aria-hidden="true" />
+                <i aria-hidden="true" />
+                <span className="sr-only">Thinking…</span>
+              </span>
+            )}
+            {busy && i === messages.length - 1 && m.content && <i className="stream-caret" aria-hidden="true" />}
             {!!m.sources?.length && (
               <ul className="sources" aria-label="Sources">
                 {m.sources.map((s) => (

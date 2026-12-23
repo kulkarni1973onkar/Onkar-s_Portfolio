@@ -25,6 +25,12 @@
     "backendStrengths": ["Java and Spring Boot services", "REST APIs, authentication and role-based access", "PostgreSQL schema design and query tuning", "Messaging with Kafka and RabbitMQ"],
     "aiStrengths": ["Retrieval-augmented generation with LangChain", "OCR and document processing pipelines", "Local LLM inference with Ollama", "Evaluating LLM output"]
   },
+  "highlights": [
+    {"value": "35%", "label": "lower API latency", "detail": "Refactored Java, Spring Boot and Kafka APIs", "source": "Parth Infotech", "experience": "parth"},
+    {"value": "85%", "label": "automated test coverage, up from 55%", "detail": "PyTest suites and production fixes", "source": "Bright Mind", "experience": "bright-mind"},
+    {"value": "250,000+", "label": "records processed with zero leaks", "detail": "Automated ingestion and SQL indexing pipelines", "source": "SUNY College of Science", "experience": "suny"},
+    {"value": "40%", "label": "less manual effort", "detail": "Python and FastAPI workflows", "source": "Bright Mind", "experience": "bright-mind"}
+  ],
   "experience": [
     {
       "id": "stealth",
