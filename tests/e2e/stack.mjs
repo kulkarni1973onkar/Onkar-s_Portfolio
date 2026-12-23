@@ -46,12 +46,16 @@ async function until(check, what, timeout = 180_000) {
   stop();
 }
 
-let databaseUrl = "";
-run("db", python, ["devdb.py", "e2e"], {
-  cwd: ai,
-  onLine: (text) => (databaseUrl ||= text.match(/postgresql:\/\/\S+/)?.[0] ?? ""),
-});
-await until(async () => databaseUrl, "PostgreSQL");
+// E2E_DATABASE_URL points at an existing PostgreSQL with pgvector. CI sets it because the
+// bundled server listens only on a Unix socket on Linux, which the Java driver cannot use.
+let databaseUrl = process.env.E2E_DATABASE_URL ?? "";
+if (!databaseUrl) {
+  run("db", python, ["devdb.py", "e2e"], {
+    cwd: ai,
+    onLine: (text) => (databaseUrl ||= text.match(/postgresql:\/\/\S+/)?.[0] ?? ""),
+  });
+  await until(async () => databaseUrl, "PostgreSQL");
+}
 const database = new URL(databaseUrl);
 
 const secrets = { AI_SERVICE_TOKEN: "e2e-ai-token", PROXY_SHARED_SECRET: "e2e-proxy-secret" };

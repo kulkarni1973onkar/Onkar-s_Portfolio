@@ -7,7 +7,8 @@ export default defineConfig({
   testDir: "tests/e2e",
   timeout: 60_000,
   workers: 1, // chat and contact share per-visitor rate limits
-  reporter: [["list"]],
+  // The github reporter shows failing assertions on the CI run page.
+  reporter: process.env.CI ? [["list"], ["github"]] : [["list"]],
   use: { baseURL: remote || "http://127.0.0.1:3100", trace: "retain-on-failure" },
   webServer: remote
     ? undefined

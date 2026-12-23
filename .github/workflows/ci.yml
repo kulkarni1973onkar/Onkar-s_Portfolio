@@ -12,6 +12,18 @@ jobs:
   end-to-end:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          # A throwaway database that exists only for this job.
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-retries 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,6 +56,8 @@ jobs:
         run: mvn -B -ntp -f services/api/pom.xml verify
 
       - name: Browser tests against the whole stack
+        env:
+          E2E_DATABASE_URL: postgresql://postgres:ci@127.0.0.1:5432/postgres
         run: |
           npx playwright install --with-deps chromium
           npx playwright test
