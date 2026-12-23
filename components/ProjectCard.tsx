@@ -5,7 +5,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="card project-card">
       {/* Arrows only where the labels are real pipeline stages, not a list of technologies. */}
-      <div className={`project-visual${project.diagram.length ? " flow" : ""}`} aria-hidden="true">
+      <div className={`project-visual${project.diagram.length ? " pipeline" : ""}`} aria-hidden="true">
         {(project.diagram.length ? project.diagram.map((s) => s.title) : project.stack.slice(0, 3)).map((t) => (
           <span key={t}>{t}</span>
         ))}

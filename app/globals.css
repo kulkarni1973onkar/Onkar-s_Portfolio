@@ -136,7 +136,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .project-visual { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 104px; margin-bottom: 18px; padding: 14px; border-radius: 8px; background: #0b1426; }
 .project-visual span { color: #dbe2ee; border: 1px solid #38507c; border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; font-weight: 500; }
-.project-visual.flow span + span::before { content: "→ "; color: #8db4ff; }
+.project-visual.pipeline span + span::before { content: "→ "; color: #8db4ff; }
 .outcome { margin-top: 12px; font-weight: 600; color: var(--heading); font-size: 0.93rem; }
 .project-card .badges { margin-bottom: 18px; }
 .card-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: auto; font-weight: 600; font-size: 0.92rem; }
