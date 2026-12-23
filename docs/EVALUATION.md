@@ -16,6 +16,9 @@
 | Unanswerable questions stopped before the model | 6 |
 | Median retrieval time | about 6 ms |
 
+The stop before the model applies only to the first message of a conversation. Later
+messages always reach the model, so refusing them depends on its instructions.
+
 The set is small and was written by the same author as the system, so treat these as
 a regression check rather than a benchmark.
 
